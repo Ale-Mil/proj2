@@ -1,0 +1,18 @@
+private async Task CalculateMaterial()
+{
+    // Проверки
+    if (SelectedProductType == null || SelectedMaterialType == null || 
+        Quantity <= 0 || Width <= 0 || Length <= 0)
+    {
+        RequiredMaterial = -1;
+        return;
+    }
+
+    double coefficient = (double)SelectedProductType.CoefficientProductType;
+    double percent = (double)SelectedMaterialType.Percent;
+
+    double materialPerUnit = Width * Length * coefficient;
+    double totalMaterial = materialPerUnit * Quantity;
+    double materialWithWaste = totalMaterial * (1 + percent / 100);
+    RequiredMaterial = (int)Math.Ceiling(materialWithWaste);
+}
